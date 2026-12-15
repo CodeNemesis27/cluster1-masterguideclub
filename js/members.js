@@ -33,7 +33,7 @@ var MEMBERS = [
     date_invested: '2016-05-21', church: 'Davao Central', status: 'Active'
   },
   {
-    name: 'Jerome Andres Dela Cruz', role: 'Associate Director', dob: '1979-08-27', photo: '',
+    name: 'Jerome Andres Dela Cruz', role: 'Associate Director', dob: '1979-08-27', photo: 'member-images/member2.jpg',
     address: 'Purok 12, Brgy. Buhangin Proper, Davao City 8000',
     date_invested: '2014-09-13', church: 'Communal', status: 'Active'
   },
