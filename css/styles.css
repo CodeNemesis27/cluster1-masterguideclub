@@ -18,6 +18,7 @@
   --hero-muted: #A5B4CE;
   --hero-line: rgba(238, 242, 248, 0.18);
   --shadow: 0 1px 2px rgba(15, 29, 54, 0.06), 0 10px 28px rgba(15, 29, 54, 0.09);
+  color-scheme: light;
   --font-display: 'Big Shoulders Display', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -96,7 +97,7 @@ img { max-width: 100%; }
   border-bottom: 1px solid var(--line);
 }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; min-width: 0; }
 .brand svg { flex: none; width: 38px; height: 38px; transition: transform 0.6s cubic-bezier(.2, .8, .2, 1); }
 .brand:hover svg { transform: rotate(120deg); }
 .brand b { display: block; font: 800 23px/1 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; }
@@ -450,7 +451,7 @@ dialog::backdrop { background: rgba(5, 10, 22, 0.66); -webkit-backdrop-filter: b
   .dlg-head .avatar { width: 108px; height: 108px; }
 }
 /* ---------- Mobile menu (shown only when JavaScript is available) ---------- */
-.nav-toggle { display: none; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); cursor: pointer; place-content: center; justify-items: center; gap: 4px; transition: background 0.2s, border-color 0.2s; }
+.nav-toggle { display: none; flex: none; order: 4; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); cursor: pointer; place-content: center; justify-items: center; gap: 4px; transition: background 0.2s, border-color 0.2s; }
 .nav-toggle:hover { border-color: var(--gold); }
 .nav-toggle span { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s cubic-bezier(.2, .8, .2, 1), opacity 0.2s; }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -463,6 +464,24 @@ dialog::backdrop { background: rgba(5, 10, 22, 0.66); -webkit-backdrop-filter: b
   .js nav a { padding: 14px 12px; font-size: 17px; }
   .js nav a[aria-current="page"] { color: var(--fg); background: var(--surface-2); }
   .js nav a[aria-current="page"]::after { left: 12px; right: auto; width: 28px; bottom: 7px; }
+}
+
+/* ---------- Light / dark switch ---------- */
+.theme-toggle { display: none; flex: none; order: 3; width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); cursor: pointer; place-items: center; transition: border-color 0.2s, background-color 0.2s; }
+.js .theme-toggle { display: grid; }
+.theme-toggle:hover { border-color: var(--gold); }
+.theme-toggle svg { grid-area: 1 / 1; width: 20px; height: 20px; transition: transform 0.45s cubic-bezier(.2, .8, .2, 1), opacity 0.3s; }
+.theme-toggle .i-sun { opacity: 0; transform: rotate(-70deg) scale(0.5); }
+html[data-mode="dark"] .theme-toggle .i-sun { opacity: 1; transform: none; }
+html[data-mode="dark"] .theme-toggle .i-moon { opacity: 0; transform: rotate(70deg) scale(0.5); }
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease, box-shadow 0.35s ease !important; }
+@media (max-width: 820px) { .bar { gap: 8px; } }
+@media (max-width: 360px) {
+  .bar { gap: 6px; }
+  .theme-toggle, .nav-toggle { width: 40px; height: 40px; }
+  .brand { gap: 9px; }
+  .brand svg { width: 32px; height: 32px; }
+  .brand b { font-size: 19px; letter-spacing: 0.03em; }
 }
 
 /* ---------- Members status tabs ---------- */
